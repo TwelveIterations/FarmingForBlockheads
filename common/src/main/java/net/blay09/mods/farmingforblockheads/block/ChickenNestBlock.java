@@ -16,10 +16,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -36,7 +36,7 @@ public class ChickenNestBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 3, 15);
 
     public ChickenNestBlock(Properties properties) {
-        super(properties.sound(SoundType.WET_GRASS).strength(1f));
+        super(properties.sound(BlockSoundSets.WET_GRASS).strength(1f));
     }
 
     @Override

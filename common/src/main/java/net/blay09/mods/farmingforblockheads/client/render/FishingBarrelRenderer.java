@@ -319,7 +319,7 @@ public class FishingBarrelRenderer implements BlockEntityRenderer<FishingBarrelB
             return 1f;
         }
 
-        final float pullIntensity = Mth.clamp(getCatchPullIntensity(elapsed), 0f, 1f);
+        final float pullIntensity = Math.clamp(getCatchPullIntensity(elapsed), 0f, 1f);
         final float pulseFade = 1f - getCatchRetrieveProgress(elapsed);
         final float pulse = Mth.abs(Mth.sin(elapsed * 1.4f)) * pulseFade * 0.035f;
         return 1f - pullIntensity * (0.075f + pulse);
@@ -344,19 +344,19 @@ public class FishingBarrelRenderer implements BlockEntityRenderer<FishingBarrelB
             return 0f;
         }
 
-        final float bite = Mth.clamp(elapsed / FishingBarrelBlockEntity.CATCH_BITE_TICKS, 0f, 1f);
+        final float bite = Math.clamp(elapsed / FishingBarrelBlockEntity.CATCH_BITE_TICKS, 0f, 1f);
         return bite * 0.18f;
     }
 
     private static float getCatchRetrieveProgress(float elapsed) {
         final float retrieveElapsed = elapsed - FishingBarrelBlockEntity.CATCH_BITE_TICKS;
-        final float progress = Mth.clamp(retrieveElapsed / FishingBarrelBlockEntity.CATCH_RETRIEVE_TICKS, 0f, 1f);
+        final float progress = Math.clamp(retrieveElapsed / FishingBarrelBlockEntity.CATCH_RETRIEVE_TICKS, 0f, 1f);
         return progress * progress * (3f - 2f * progress);
     }
 
     private static float getCatchElasticRetrieveProgress(float elapsed) {
         final float retrieveElapsed = elapsed - FishingBarrelBlockEntity.CATCH_BITE_TICKS;
-        final float progress = Mth.clamp(retrieveElapsed / FishingBarrelBlockEntity.CATCH_RETRIEVE_TICKS, 0f, 1f);
+        final float progress = Math.clamp(retrieveElapsed / FishingBarrelBlockEntity.CATCH_RETRIEVE_TICKS, 0f, 1f);
         if (progress <= 0f || progress >= 1f) {
             return progress;
         }
@@ -371,7 +371,7 @@ public class FishingBarrelRenderer implements BlockEntityRenderer<FishingBarrelB
             return 1f;
         }
 
-        final float progress = Mth.clamp(lowerElapsed / lowerTicks, 0f, 1f);
+        final float progress = Math.clamp(lowerElapsed / lowerTicks, 0f, 1f);
         return progress * progress * (3f - 2f * progress);
     }
 
@@ -400,7 +400,7 @@ public class FishingBarrelRenderer implements BlockEntityRenderer<FishingBarrelB
             return bobber.add(bobberOffset);
         }
 
-        final float flightProgress = Mth.clamp((elapsed - CATCH_ITEM_LAUNCH_ELAPSED) / CATCH_ITEM_FLIGHT_TICKS, 0f, 1f);
+        final float flightProgress = Math.clamp((elapsed - CATCH_ITEM_LAUNCH_ELAPSED) / CATCH_ITEM_FLIGHT_TICKS, 0f, 1f);
         final Direction side = renderState.facing.getClockWise();
         final double sideSpread = (index - (renderState.catchItemCount - 1) * 0.5) * 0.055;
         final Vec3 launchPos = getBobberPosition(renderState, CATCH_ITEM_LAUNCH_ELAPSED).add(bobberOffset);

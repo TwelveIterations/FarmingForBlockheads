@@ -48,7 +48,7 @@ public class ShippingBalloonRenderer extends EntityRenderer<ShippingBalloonEntit
     }
 
     private static float getInflationScale(float ageInTicks) {
-        final float progress = Mth.clamp(ageInTicks / INFLATION_DURATION_TICKS, 0f, 1f);
+        final float progress = Math.clamp(ageInTicks / INFLATION_DURATION_TICKS, 0f, 1f);
         final float easedProgress = progress * progress * progress * (progress * (progress * 6f - 15f) + 10f);
         return Mth.lerp(easedProgress, INITIAL_SCALE, 1f);
     }

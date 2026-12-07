@@ -12,21 +12,21 @@ import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.recipebook.GhostSlots;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerInput;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import org.jspecify.annotations.Nullable;
@@ -184,16 +184,16 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> implements
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!Kuma.hasControlDown()) {
-            time += partialTicks;
+            time += graphics.partialTicks();
         }
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         if (menu.isScrollOffsetDirty()) {
             updateCategoryFilters();
             recalculateScrollBar();
@@ -202,13 +202,13 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> implements
 
         Font font = minecraft.font;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos - 10, 0, 0, imageWidth, imageHeight + 10, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos - 10, 0, 0, imageWidth, imageHeight + 10, 256, 256);
 
         if (mouseClickY != -1) {
             float pixelsPerFilter = (SCROLLBAR_HEIGHT - scrollBarScaledHeight) / (float) Math.max(1,
                     (int) Math.ceil(menu.getFilteredListCount() / 3f) - VISIBLE_ROWS);
             if (pixelsPerFilter != 0) {
-                int numberOfFiltersMoved = (int) ((mouseY - mouseClickY) / pixelsPerFilter);
+                int numberOfFiltersMoved = (int) ((graphics.mouseY() - mouseClickY) / pixelsPerFilter);
                 if (numberOfFiltersMoved != lastNumberOfMoves) {
                     setCurrentOffset(indexWhenClicked + numberOfFiltersMoved);
                     lastNumberOfMoves = numberOfFiltersMoved;
@@ -222,26 +222,34 @@ public class MarketScreen extends AbstractContainerScreen<MarketMenu> implements
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
     }
 
     @Override
-    protected void extractSlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractSlots(graphics, mouseX, mouseY);
-        ghostSlots.extractRenderState(graphics, minecraft, false);
+    protected void extractSlots(GuiGraphicsExtractor graphics) {
+        super.extractSlots(graphics);
+        ghostSlots.extractRenderState(graphics, leftPos, topPos, minecraft, false);
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractTooltip(graphics, mouseX, mouseY);
-        ghostSlots.extractTooltip(graphics, minecraft, mouseX, mouseY, hoveredSlot);
+    protected void updateSlotWidgets() {
+        final var widgets = new ArrayList<SlotWidget>();
+        final var tooltipProvider = SlotWidget.defaultTooltipWithCustomEmpty(minecraft, slot -> ghostSlots.getTooltip(minecraft, slot));
+        for (final var slot : menu.slots) {
+            widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, tooltipProvider));
+        }
+
+        setSlotWidgets(widgets);
     }
 
     @Override
-    protected void slotClicked(Slot slot, int pSlotId, int pMouseButton, ContainerInput pType) {
-        super.slotClicked(slot, pSlotId, pMouseButton, pType);
-        if (slot == menu.getResultSlot() || slot == menu.getPaymentSlot() || slot instanceof MarketListingSlot) {
-            ghostSlots.clear();
+    protected void slotClicked(@Nullable SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput) {
+        super.slotClicked(slotWidget, slotId, buttonNum, containerInput);
+        if(slotWidget != null) {
+            final var slot = slotWidget.slot();
+            if (slot == menu.getResultSlot() || slot == menu.getPaymentSlot() || slotWidget.slot() instanceof MarketListingSlot) {
+                ghostSlots.clear();
+            }
         }
     }
 

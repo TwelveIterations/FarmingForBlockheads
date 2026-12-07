@@ -5,9 +5,9 @@ import net.blay09.mods.farmingforblockheads.api.MarketCategory;
 import net.blay09.mods.farmingforblockheads.menu.MarketMenu;
 import net.blay09.mods.farmingforblockheads.registry.SimpleHolder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -26,7 +26,9 @@ public class MarketFilterButton extends Button {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        final var mouseX = graphics.mouseX();
+        final var mouseY = graphics.mouseY();
         this.isHovered = mouseX >= this.getX() && mouseY >= this.getY() && mouseX < this.getX() + this.width && mouseY < this.getY() + this.height;
 
         int texY = 14;
@@ -35,9 +37,9 @@ public class MarketFilterButton extends Button {
         } else if (isHovered) {
             texY += 20;
         }
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, getX(), getY(), 176, texY, width, height, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, ICONS, getX(), getY(), 176, texY, width, height, 256, 256);
 
-        guiGraphics.item(category.value().iconStack().create(), getX() + 2, getY() + 2);
+        graphics.item(category.value().iconStack().create(), getX() + 2, getY() + 2);
     }
 
     public SimpleHolder<MarketCategory> getCategory() {

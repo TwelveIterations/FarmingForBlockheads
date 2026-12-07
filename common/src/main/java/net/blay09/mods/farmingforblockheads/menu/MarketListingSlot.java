@@ -14,7 +14,7 @@ public class MarketListingSlot extends FakeSlot {
     private @Nullable RecipeDisplayEntry recipeDisplayEntry;
 
     public MarketListingSlot(Container container, int slotId, int x, int y, Level level) {
-        super(container, slotId, x, y);
+        super(container, slotId, x, y, Section.CONTAINER);
         this.level = level;
     }
 

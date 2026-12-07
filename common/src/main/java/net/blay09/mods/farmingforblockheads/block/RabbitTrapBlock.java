@@ -15,10 +15,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -37,7 +37,7 @@ public class RabbitTrapBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(0.2, 0, 0.2, 15.8, 15.8, 15.8);
 
     public RabbitTrapBlock(Properties properties) {
-        super(properties.sound(SoundType.WOOD).strength(1f));
+        super(properties.sound(BlockSoundSets.WOOD).strength(1f));
         registerDefaultState(stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(TRIGGERED, false));
@@ -62,7 +62,7 @@ public class RabbitTrapBlock extends BaseEntityBlock {
 
         if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof RabbitTrapBlockEntity rabbitTrap && rabbitTrap.hasCatch()) {
             rabbitTrap.releaseCatch();
-            Block.getDrops(state, serverLevel, pos, rabbitTrap).forEach(itemStack -> Block.popResource(level, pos, itemStack));
+            Block.getDrops(state, serverLevel, pos, rabbitTrap, player, ItemStack.EMPTY).forEach(itemStack -> Block.popResource(level, pos, itemStack));
             level.removeBlock(pos, false);
         }
 

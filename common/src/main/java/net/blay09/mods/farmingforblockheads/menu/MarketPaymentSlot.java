@@ -8,7 +8,7 @@ public class MarketPaymentSlot extends Slot {
     private int maxStackSizeOverride = 0;
 
     public MarketPaymentSlot(Container container, int slotId, int x, int y) {
-        super(container, slotId, x, y);
+        super(container, slotId, x, y, Section.INPUT);
     }
 
     @Override

@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class ShippingBinOutputSlot extends Slot {
     public ShippingBinOutputSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Section.RESULT);
     }
 
     @Override

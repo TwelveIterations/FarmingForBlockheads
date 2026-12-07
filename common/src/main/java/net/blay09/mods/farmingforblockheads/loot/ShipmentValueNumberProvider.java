@@ -7,7 +7,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootContextUser;
-import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 
 import java.util.Set;
@@ -23,7 +22,7 @@ public record ShipmentValueNumberProvider(LevelBasedValue amount) implements Con
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> getRequiredParams() {
         return Set.of(ModLootContextParams.SHIPMENT_VALUE);
     }
 
@@ -33,8 +32,4 @@ public record ShipmentValueNumberProvider(LevelBasedValue amount) implements Con
         return value != null ? Mth.floor(amount.calculate(value)) : 0;
     }
 
-    @Override
-    public void validate(ValidationContext context) {
-        context.validateContextUsage(this);
-    }
 }

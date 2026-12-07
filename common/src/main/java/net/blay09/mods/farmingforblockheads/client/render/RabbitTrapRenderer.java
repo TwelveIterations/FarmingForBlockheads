@@ -73,9 +73,9 @@ public class RabbitTrapRenderer implements BlockEntityRenderer<RabbitTrapBlockEn
         long gameTime = blockEntity.getLevel() != null ? blockEntity.getLevel().getGameTime() : 0;
         long caughtGameTime = blockEntity.getCaughtGameTime();
         if (caughtGameTime >= 0) {
-            renderState.fallProgress = Mth.clamp((gameTime - caughtGameTime + delta) / FALL_TICKS, 0f, 1f);
+            renderState.fallProgress = Math.clamp((gameTime - caughtGameTime + delta) / FALL_TICKS, 0f, 1f);
         } else if (!renderState.triggered && blockEntity.getSetupGameTime() >= 0) {
-            renderState.fallProgress = 1f - Mth.clamp((gameTime - blockEntity.getSetupGameTime() + delta) / FALL_TICKS, 0f, 1f);
+            renderState.fallProgress = 1f - Math.clamp((gameTime - blockEntity.getSetupGameTime() + delta) / FALL_TICKS, 0f, 1f);
         } else {
             renderState.fallProgress = renderState.triggered ? 1f : 0f;
         }

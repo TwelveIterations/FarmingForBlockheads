@@ -5,7 +5,7 @@ import net.blay09.mods.farmingforblockheads.block.RabbitTrapBlock;
 import net.blay09.mods.farmingforblockheads.mixin.LivingEntityAccessor;
 import net.blay09.mods.farmingforblockheads.tag.ModEntityTypeTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -157,7 +157,7 @@ public class RabbitTrapBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return BalmBlockEntityUtils.createUpdateTag(registries, this::saveAdditional);
     }
 

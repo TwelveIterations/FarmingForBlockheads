@@ -14,10 +14,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -30,7 +30,7 @@ public class FeedingTroughBlock extends BaseEntityBlock {
     private static final VoxelShape RENDER_SHAPE = SHAPE.move(0, 0.01, 0);
 
     protected FeedingTroughBlock(Properties properties) {
-        super(properties.sound(SoundType.WOOD).strength(2f));
+        super(properties.sound(BlockSoundSets.WOOD).strength(2f));
     }
 
     @Nullable

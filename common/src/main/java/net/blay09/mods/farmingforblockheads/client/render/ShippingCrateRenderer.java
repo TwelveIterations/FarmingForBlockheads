@@ -57,7 +57,7 @@ public class ShippingCrateRenderer extends EntityRenderer<ShippingCrateEntity, S
     }
 
     private static float getAppearScale(float ageInTicks) {
-        final float progress = Mth.clamp(ageInTicks / APPEAR_DURATION_TICKS, 0f, 1f);
+        final float progress = Math.clamp(ageInTicks / APPEAR_DURATION_TICKS, 0f, 1f);
         final float easedProgress = progress * progress * progress * (progress * (progress * 6f - 15f) + 10f);
         return Mth.lerp(easedProgress, INITIAL_SCALE, 1f);
     }

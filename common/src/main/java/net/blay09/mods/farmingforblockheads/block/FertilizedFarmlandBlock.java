@@ -15,13 +15,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmlandBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class FertilizedFarmlandBlock extends FarmlandBlock implements CustomFarmBlock {
 
     public FertilizedFarmlandBlock(Properties properties) {
-        super(Blocks.DIRT, properties.sound(SoundType.GRAVEL).strength(0.6f).randomTicks());
+        super(Blocks.DIRT, properties.sound(BlockSoundSets.GRAVEL).strength(0.6f).randomTicks());
     }
 
     @Override

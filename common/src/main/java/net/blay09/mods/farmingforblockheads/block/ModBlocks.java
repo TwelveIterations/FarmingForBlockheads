@@ -6,7 +6,7 @@ import net.blay09.mods.farmingforblockheads.component.DescriptionComponent;
 import net.blay09.mods.farmingforblockheads.component.ModComponents;
 import net.blay09.mods.farmingforblockheads.item.FertilizerItem;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 import java.util.List;
 
@@ -30,7 +30,7 @@ public class ModBlocks {
         shippingBin = blocks.register("shipping_bin", ShippingBinBlock::new, it -> it)
                 .withDefaultItem()
                 .asDeferredBlock();
-        fishingBarrel = blocks.register("fishing_barrel", FishingBarrelBlock::new, it -> it.sound(SoundType.WOOD).strength(2f))
+        fishingBarrel = blocks.register("fishing_barrel", FishingBarrelBlock::new, it -> it.sound(BlockSoundSets.WOOD).strength(2f))
                 .withDefaultItem()
                 .asDeferredBlock();
         chickenNest = blocks.register("chicken_nest", ChickenNestBlock::new, it -> it)
@@ -45,7 +45,7 @@ public class ModBlocks {
                 .withDefaultItem(it -> it.component(ModComponents.description.value(),
                         new DescriptionComponent(Component.translatable("tooltip.farmingforblockheads.feeding_trough"))))
                 .asDeferredBlock();
-        sprinkler = blocks.register("sprinkler", SprinklerBlock::new, it -> it.sound(SoundType.METAL).strength(2f).lightLevel(state -> state.getValue(SprinklerBlock.LIT) ? 15 : 0))
+        sprinkler = blocks.register("sprinkler", SprinklerBlock::new, it -> it.sound(BlockSoundSets.METAL).strength(2f).lightLevel(state -> state.getValue(SprinklerBlock.LIT) ? 15 : 0))
                 .withDefaultItem()
                 .asDeferredBlock();
         fertilizedFarmlandRich = blocks.register("fertilized_farmland_rich", FertilizedFarmlandBlock::new, it -> it)

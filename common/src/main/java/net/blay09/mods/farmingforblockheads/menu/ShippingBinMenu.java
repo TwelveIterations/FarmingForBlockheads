@@ -38,7 +38,7 @@ public class ShippingBinMenu extends AbstractContainerMenu {
 
         for (int i = 0; i < 2; i++) {
             for (int j = 0; j < 3; j++) {
-                addSlot(new Slot(container, j + i * 3, 20 + j * 18, 20 + i * 18));
+                addSlot(new Slot(container, j + i * 3, 20 + j * 18, 20 + i * 18, Slot.Section.INPUT));
             }
         }
 

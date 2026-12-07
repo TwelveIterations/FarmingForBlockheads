@@ -9,8 +9,8 @@ public class FakeSlot extends Slot {
 
     private ItemStack displayStack = ItemStack.EMPTY;
 
-    public FakeSlot(Container container, int slotId, int x, int y) {
-        super(container, slotId, x, y);
+    public FakeSlot(Container container, int slotId, int x, int y, Section section) {
+        super(container, slotId, x, y, section);
     }
 
     public void setDisplayStack(ItemStack itemStack) {

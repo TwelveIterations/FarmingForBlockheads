@@ -54,7 +54,7 @@ public class FallingShippingCrateEntity extends Entity {
         if (!level().isClientSide()) {
             final var particle = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPRUCE_PLANKS.defaultBlockState());
             level().playSound(null, getX(), getY() + getBbHeight() * 0.5, getZ(), SoundEvents.ITEM_BREAK, SoundSource.NEUTRAL, 1f, 0.8f);
-            level().playSound(null, getX(), getY() + getBbHeight() * 0.5, getZ(), SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 1f, 0.8f);
+            SoundEvents.WOOD.breakSound().ifPresent(sound -> level().playSound(null, getX(), getY() + getBbHeight() * 0.5, getZ(), sound, SoundSource.NEUTRAL, 1f, 0.8f));
             ((ServerLevel) level()).sendParticles(particle, getX(), getY() + getBbHeight() * 0.5, getZ(), 48, 0.35, 0.35, 0.35, 0.08);
             dropFromLootTable((ServerLevel) level());
             discard();

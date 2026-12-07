@@ -14,7 +14,7 @@ public class MarketResultSlot extends Slot {
     private int removeCount;
 
     public MarketResultSlot(Player player, MarketPaymentContainer paymentSlots, Container container, int index, int xPosition, int yPosition) {
-        super(container, index, xPosition, yPosition);
+        super(container, index, xPosition, yPosition, Section.RESULT);
         this.player = player;
         this.paymentSlots = paymentSlots;
     }

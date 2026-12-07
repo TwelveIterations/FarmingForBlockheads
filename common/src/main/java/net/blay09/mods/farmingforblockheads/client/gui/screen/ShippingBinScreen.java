@@ -2,8 +2,8 @@ package net.blay09.mods.farmingforblockheads.client.gui.screen;
 
 import net.blay09.mods.farmingforblockheads.menu.ShippingBinMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -26,14 +26,14 @@ public class ShippingBinScreen extends AbstractContainerScreen<ShippingBinMenu> 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         final int shipmentCapacity = menu.getShipmentCapacity();
         if (shipmentCapacity > 0) {
             final int progressWidth = Math.max(0, Math.min(FILL_PROGRESS_WIDTH, menu.getShipmentValue() * FILL_PROGRESS_WIDTH / shipmentCapacity));
             if (progressWidth > 0) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FILL_PROGRESS_SPRITE, FILL_PROGRESS_WIDTH, FILL_PROGRESS_HEIGHT, 0, 0, leftPos + 20, topPos + 59, progressWidth, FILL_PROGRESS_HEIGHT);
+                graphics.blitSprite(GuiPipeline.TEXTURED, FILL_PROGRESS_SPRITE, FILL_PROGRESS_WIDTH, FILL_PROGRESS_HEIGHT, 0, 0, leftPos + 20, topPos + 59, progressWidth, FILL_PROGRESS_HEIGHT);
             }
         }
 
@@ -41,7 +41,7 @@ public class ShippingBinScreen extends AbstractContainerScreen<ShippingBinMenu> 
         if (saleProgressMax > 0) {
             final int progressWidth = Math.max(0, Math.min(SALE_PROGRESS_WIDTH, menu.getSaleProgress() * SALE_PROGRESS_WIDTH / saleProgressMax));
             if (progressWidth > 0) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SALE_PROGRESS_SPRITE, SALE_PROGRESS_WIDTH, SALE_PROGRESS_HEIGHT, 0, 0, leftPos + 80, topPos + 28, progressWidth, SALE_PROGRESS_HEIGHT);
+                graphics.blitSprite(GuiPipeline.TEXTURED, SALE_PROGRESS_SPRITE, SALE_PROGRESS_WIDTH, SALE_PROGRESS_HEIGHT, 0, 0, leftPos + 80, topPos + 28, progressWidth, SALE_PROGRESS_HEIGHT);
             }
         }
     }

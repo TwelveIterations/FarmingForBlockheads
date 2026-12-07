@@ -29,7 +29,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -185,7 +184,7 @@ public class MerchantEntity extends PathfinderMob {
             }
 
             if (diggingAnimation % 2 == 0) {
-                level.playLocalSound(posX, posY, posZ, SoundType.GRAVEL.getHitSound(), SoundSource.BLOCKS, 0.2f, (float) (Math.random() + 0.5), false);
+                SoundEvents.GRAVEL.hitSound().ifPresent(sound -> level.playLocalSound(posX, posY, posZ, sound.value(), SoundSource.BLOCKS, 0.2f, (float) (Math.random() + 0.5), false));
             }
         }
     }
