@@ -1,2 +1,1 @@
-- Fixed damaged rabbit traps still being considered stackable
-- Fixed data pack load errors when referenced items don't exist
+- Updated to Minecraft 26.4
